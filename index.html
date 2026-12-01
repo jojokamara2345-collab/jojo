@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageTurner Bookstore</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">📚 Dive</a>
+      <input id="search" type="search" placeholder="Search by title or author..." aria-label="Search books" />
+      <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+        🛒 Cart <span id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Find your next favourite book</h1>
+      <p>Classics, tech, business and more, delivered to your door.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div id="categories" class="categories"></div>
+      <select id="sort" aria-label="Sort books">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="title">Title A–Z</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+    <p id="result-info" class="result-info"></p>
+    <div id="book-grid" class="book-grid"></div>
+  </main>
+
+  <!-- Cart drawer -->
+  <aside id="cart" class="cart" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button id="close-cart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="total-row"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+      <button id="checkout-btn" class="btn primary">Checkout</button>
+      <button id="clear-btn" class="btn ghost">Clear cart</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Checkout modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <form id="checkout-form" class="modal-box">
+      <h2>Checkout</h2>
+      <label>Full name <input name="name" required /></label>
+      <label>Email <input name="email" type="email" required /></label>
+      <label>Phone <input name="phone" type="tel" required /></label>
+      <label>Delivery address <textarea name="address" rows="3" required></textarea></label>
+      <label>Payment method
+        <select name="payment">
+          <option>Cash on delivery</option>
+          <option>Mobile money</option>
+          <option>Card</option>
+        </select>
+      </label>
+      <p class="muted">Demo only: no real payment is processed.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-checkout" class="btn ghost">Cancel</button>
+        <button type="submit" class="btn primary">Place order</button>
+      </div>
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> PageTurner Bookstore. Built with HTML, CSS &amp; JavaScript.</div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
